@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 해야할 일 메모</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #222;
+      background: #f5f5f0;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 1. 제목 */
+    header { margin-bottom: 20px; }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    .today {
+      margin: 4px 0 0;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* 카드 모양 칸 */
+    .box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    /* 2. 입력칸 */
+    label.title {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 96px;
+      padding: 12px;
+      font-size: 18px;
+      font-family: inherit;
+      line-height: 1.4;
+      border: 2px solid #bbb;
+      border-radius: 10px;
+      resize: vertical;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #2a6df4;
+    }
+
+    /* 3. 저장 버튼 */
+    .save-btn {
+      display: block;
+      width: 100%;
+      min-height: 56px;
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      font-family: inherit;
+      color: #fff;
+      background: #2a6df4;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .save-btn:active { background: #1d55c4; }
+
+    .message {
+      min-height: 24px;
+      margin: 8px 0 0;
+      font-size: 16px;
+      color: #c0392b;
+    }
+
+    /* 4. 목록 */
+    .todo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .empty {
+      margin: 0;
+      padding: 16px 0;
+      text-align: center;
+      color: #666;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 1. 제목과 오늘 날짜 -->
+    <header>
+      <h1>나의 해야할 일 메모</h1>
+      <p class="today" id="today"></p>
+    </header>
+
+    <!-- 2. 입력칸 + 3. 저장 버튼 -->
+    <section class="box">
+      <label class="title" for="todo-input">해야 할 일</label>
+      <textarea id="todo-input" placeholder="예: 저녁에 분리수거하기"></textarea>
+      <button type="button" class="save-btn" id="save-btn">저장</button>
+      <p class="message" id="message" aria-live="polite"></p>
+    </section>
+
+    <!-- 4. 해야 할 일 목록 -->
+    <section class="box">
+      <h2>해야 할 일 목록</h2>
+      <ul class="todo-list" id="todo-list"></ul>
+      <p class="empty" id="empty-text">아직 적은 일이 없어요.</p>
+    </section>
+  </main>
+
+  <script>
+    // 오늘 날짜를 "12월 18일 금요일" 모양으로 만든다 (휴대폰의 현지 시간 기준)
+    function formatToday(date) {
+      var days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      return (date.getMonth() + 1) + '월 ' + date.getDate() + '일 ' + days[date.getDay()];
+    }
+
+    document.getElementById('today').textContent = formatToday(new Date());
+
+    // 저장 기능은 2단계에서 만든다. 지금은 안내만 보여 준다.
+    document.getElementById('save-btn').addEventListener('click', function () {
+      document.getElementById('message').textContent = '저장 기능은 다음 단계에서 만들어요.';
+    });
+  </script>
+</body>
+</html>
