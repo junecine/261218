@@ -149,7 +149,8 @@
   .item-due { margin: 2px 0 0; font-size: 16px; color: #555; }
   .item-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .item-btns button { font-size: 16px; padding: 6px 10px; }
-  .item-btns .move { width: 48px; padding: 0; }
+  .move-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .move-btns button { font-size: 18px; }
   .sample-tag { font-size: 15px; color: #8a6d00; }
   .empty { margin: 0; color: #666; }
 
@@ -177,6 +178,7 @@
 
   <!-- 2. 오늘 요약 -->
   <section aria-label="오늘 요약">
+    <h2>오늘 요약</h2>
     <div class="summary">
       <div class="sum-box"><span class="sum-num">0</span><span class="sum-label">남은 일</span></div>
       <div class="sum-box late"><span class="sum-num">0</span><span class="sum-label">마감 지남</span></div>
@@ -220,6 +222,8 @@
   <!-- 7. 해야 할 일 목록 -->
   <section>
     <h2>해야 할 일</h2>
+    <p class="empty">아직 적은 일이 없어요.</p>
+    <div style="height:10px"></div>
     <ul class="list">
       <!-- 화면 모양을 보여 주기 위한 예시 1개. 저장 기능을 만들 때 지운다. -->
       <li class="item">
@@ -235,11 +239,14 @@
           <button type="button">캘린더 알람</button>
           <button type="button">하던 중</button>
           <button type="button">지우기</button>
-          <button type="button" class="move" aria-label="위로" disabled>▲</button>
-          <button type="button" class="move" aria-label="아래로" disabled>▼</button>
+        </div>
+        <div class="move-btns">
+          <button type="button" disabled>▲ 위로</button>
+          <button type="button">▼ 아래로</button>
         </div>
       </li>
     </ul>
+    <p class="hint">※ 위 한 줄은 모양을 보여 주는 예시예요.</p>
   </section>
 
   <!-- 8. 끝낸 일 (접었다 펴기) -->
