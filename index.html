@@ -9,271 +9,260 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
+    background: #f4f1ea;
+    color: #222;
     font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
     font-size: 18px;
     line-height: 1.5;
-    color: #222;
-    background: #f4f2ee;
     word-break: keep-all;
   }
-  main {
+  .wrap {
     max-width: 560px;
     margin: 0 auto;
     padding: 16px 14px 40px;
   }
-  section {
+  section { margin-bottom: 18px; }
+  h1 { font-size: 26px; margin: 4px 0 2px; }
+  h2 { font-size: 20px; margin: 0 0 10px; }
+  .today { font-size: 18px; color: #555; margin: 0; }
+
+  .card {
     background: #fff;
     border-radius: 14px;
     padding: 14px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
   }
-  h2 {
-    font-size: 19px;
-    margin: 0 0 10px;
-  }
-  button, input, select, textarea { font: inherit; }
-  button {
-    min-height: 48px;
-    border-radius: 10px;
-    border: 2px solid #c9c4ba;
-    background: #fff;
-    color: #222;
-    padding: 0 12px;
-    cursor: pointer;
-  }
-
-  /* 1. 제목 */
-  header { padding: 4px 2px 12px; }
-  header h1 { font-size: 26px; margin: 0; line-height: 1.3; }
-  #today { font-size: 19px; color: #555; margin: 4px 0 0; }
 
   /* 2. 오늘 요약 */
-  .summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sum-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 10px 4px;
     text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08);
   }
-  .summary div { background: #f7f5f1; border-radius: 10px; padding: 8px 4px; }
-  .summary strong { display: block; font-size: 34px; line-height: 1.2; }
-  .summary span { font-size: 16px; color: #555; }
-  .summary .late strong { color: #c62828; }
-  .summary .finished strong { color: #2e7d32; }
+  .sum-num { display: block; font-size: 34px; font-weight: 700; line-height: 1.2; }
+  .sum-label { display: block; font-size: 16px; color: #444; }
+  .sum-box.late .sum-num { color: #c62828; }
+  .sum-box.done .sum-num { color: #2e7d32; }
+
+  /* 버튼 공통 */
+  button, .btn {
+    font: inherit;
+    font-size: 18px;
+    min-height: 48px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 2px solid #c9c2b4;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .35; cursor: default; }
 
   /* 3. 나올 때 확인 */
-  .leave { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .leave button { min-height: 56px; font-size: 18px; }
+  .leave { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .leave button { width: 100%; font-weight: 600; text-align: left; }
+  .check-mark {
+    display: inline-block; width: 26px; height: 26px; margin-right: 6px;
+    border: 2px solid #999; border-radius: 6px; vertical-align: middle;
+    line-height: 22px; text-align: center;
+  }
 
-  /* 4~6. 입력 */
-  label { display: block; font-weight: bold; margin-bottom: 6px; }
+  /* 4. 입력칸 */
   .input-row { display: flex; gap: 8px; align-items: stretch; }
   textarea {
     flex: 1;
     min-width: 0;
     min-height: 96px;
+    font: inherit;
     font-size: 18px;
-    padding: 10px;
-    border: 2px solid #c9c4ba;
-    border-radius: 10px;
+    padding: 12px;
+    border: 2px solid #c9c2b4;
+    border-radius: 12px;
     resize: vertical;
   }
   .mic {
     width: 64px;
-    flex-shrink: 0;
-    font-size: 26px;
+    flex: none;
+    font-size: 28px;
     padding: 0;
   }
-  .hint { font-size: 15px; color: #666; margin: 6px 0 0; }
-  .field { margin-top: 14px; }
+  .hint { font-size: 16px; color: #555; margin: 8px 0 0; }
+
+  /* 5. 마감시간 · 넣을 위치 */
+  label.field { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field-note { font-weight: 400; font-size: 16px; color: #666; }
   input[type="datetime-local"] {
     width: 100%;
     min-height: 48px;
+    font: inherit;
     font-size: 18px;
-    padding: 6px 10px;
-    border: 2px solid #c9c4ba;
-    border-radius: 10px;
+    padding: 8px 10px;
+    border: 2px solid #c9c2b4;
+    border-radius: 12px;
     background: #fff;
   }
-  .place { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .place { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; border: 0; padding: 0; }
+  .place legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
   .place label {
-    margin: 0;
-    font-weight: normal;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    border: 2px solid #c9c4ba;
-    border-radius: 10px;
-    cursor: pointer;
+    border: 2px solid #c9c2b4; border-radius: 12px;
+    background: #fff; cursor: pointer;
   }
   .place input { width: 22px; height: 22px; margin: 0; }
+
+  /* 6. 저장 버튼 */
   .save {
     width: 100%;
-    margin-top: 16px;
     min-height: 56px;
-    font-size: 20px;
-    font-weight: bold;
-    background: #2f6fd1;
-    border-color: #2f6fd1;
+    font-size: 22px;
+    font-weight: 700;
+    background: #2f6fb5;
+    border-color: #2f6fb5;
     color: #fff;
   }
 
   /* 7. 해야 할 일 목록 */
-  .empty { color: #666; margin: 4px 0; }
-  ol.todo { list-style: none; margin: 0; padding: 0; }
+  .list { list-style: none; margin: 0; padding: 0; }
   .item {
-    border: 2px solid #ddd8cf;
-    border-radius: 12px;
-    padding: 10px;
-    margin-top: 10px;
+    background: #fff;
+    border: 2px solid #e2ddd3;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
   }
   .item-top { display: flex; gap: 10px; align-items: flex-start; }
   .circle {
-    width: 48px;
-    height: 48px;
-    min-height: 48px;
-    flex-shrink: 0;
+    flex: none;
+    width: 48px; height: 48px;
     border-radius: 50%;
+    border: 3px solid #888;
+    background: #fff;
     padding: 0;
   }
-  .item-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .num { font-weight: bold; color: #2f6fd1; margin-right: 4px; }
-  .due { font-size: 16px; color: #555; margin-top: 2px; }
-  .item-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 6px;
-    margin-top: 10px;
-  }
-  .item-buttons button { font-size: 16px; padding: 0 4px; }
-  .move { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-  .move button { font-size: 18px; }
-  .sample-note { font-size: 15px; color: #888; margin: 8px 0 0; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-no { font-size: 16px; font-weight: 700; color: #2f6fb5; }
+  .item-text { margin: 0; font-size: 19px; word-break: break-all; }
+  .item-due { margin: 2px 0 0; font-size: 16px; color: #555; }
+  .item-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .item-btns button { font-size: 16px; padding: 6px 10px; }
+  .item-btns .move { width: 48px; padding: 0; }
+  .sample-tag { font-size: 15px; color: #8a6d00; }
+  .empty { margin: 0; color: #666; }
 
   /* 8. 끝낸 일 */
   details summary {
     min-height: 48px;
-    display: flex;
-    align-items: center;
-    font-weight: bold;
-    font-size: 19px;
-    cursor: pointer;
+    display: flex; align-items: center;
+    font-weight: 600; cursor: pointer;
   }
+  details .empty { margin-top: 8px; }
 
-  /* 화면 아래 안내 */
-  footer { font-size: 15px; color: #666; padding: 0 4px; }
+  footer { font-size: 16px; color: #555; }
   footer p { margin: 4px 0; }
 </style>
 </head>
 <body>
-<main>
+<main class="wrap">
 
-  <!-- 1. 제목 -->
+  <!-- 1. 제목 + 오늘 날짜 -->
   <header>
     <h1>나의 해야할 일 메모</h1>
-    <p id="today"></p>
+    <p class="today" id="today"></p>
   </header>
+  <div style="height:14px"></div>
 
   <!-- 2. 오늘 요약 -->
   <section aria-label="오늘 요약">
-    <h2>오늘 요약</h2>
     <div class="summary">
-      <div><strong>0</strong><span>남은 일</span></div>
-      <div class="late"><strong>0</strong><span>마감 지남</span></div>
-      <div class="finished"><strong>0</strong><span>오늘 끝낸&nbsp;일</span></div>
+      <div class="sum-box"><span class="sum-num">0</span><span class="sum-label">남은 일</span></div>
+      <div class="sum-box late"><span class="sum-num">0</span><span class="sum-label">마감 지남</span></div>
+      <div class="sum-box done"><span class="sum-num">0</span><span class="sum-label">오늘 끝낸 일</span></div>
     </div>
   </section>
 
   <!-- 3. 나올 때 확인 -->
-  <section aria-label="나올 때 확인">
+  <section class="card">
     <h2>나올 때 확인</h2>
     <div class="leave">
-      <button type="button">불 껐나요?</button>
-      <button type="button">찬장 문 닫았나요?</button>
+      <button type="button"><span class="check-mark"></span>불 껐나요?</button>
+      <button type="button"><span class="check-mark"></span>찬장 문 닫았나요?</button>
     </div>
   </section>
 
   <!-- 4~6. 입력칸, 마감시간·넣을 위치, 저장 버튼 -->
-  <section aria-label="할 일 적기">
-    <!-- 4. 입력칸 + 마이크 -->
-    <label for="todo-text">해야 할 일</label>
+  <section class="card">
+    <h2>새로 할 일 적기</h2>
+
     <div class="input-row">
-      <textarea id="todo-text" placeholder="여기에 할 일을 적어 주세요"></textarea>
+      <textarea id="memo" placeholder="해야 할 일을 적어 주세요" aria-label="해야 할 일"></textarea>
       <button type="button" class="mic" aria-label="말로 적기">🎤</button>
     </div>
-    <p class="hint">마이크 단추를 누르고 말하면 글자로 적혀요.</p>
+    <p class="hint">🎤 단추를 누르고 말하면 글자로 적혀요.</p>
 
-    <!-- 5. 마감시간 · 넣을 위치 -->
-    <div class="field">
-      <label for="todo-due">마감시간 (비워도 돼요)</label>
-      <input type="datetime-local" id="todo-due">
-    </div>
-    <div class="field">
-      <label>넣을 위치</label>
-      <div class="place">
-        <label><input type="radio" name="place" value="top"> 급함·맨 위</label>
-        <label><input type="radio" name="place" value="bottom" checked> 맨 아래</label>
-      </div>
-    </div>
+    <div style="height:14px"></div>
+    <label class="field" for="due">마감시간 <span class="field-note">(비워 두어도 돼요)</span></label>
+    <input type="datetime-local" id="due">
 
-    <!-- 6. 저장 버튼 -->
+    <fieldset class="place">
+      <legend>넣을 위치</legend>
+      <label><input type="radio" name="place" value="top">급함·맨 위</label>
+      <label><input type="radio" name="place" value="bottom" checked>맨 아래</label>
+    </fieldset>
+
+    <div style="height:16px"></div>
     <button type="button" class="save">저장</button>
   </section>
 
   <!-- 7. 해야 할 일 목록 -->
-  <section aria-label="해야 할 일 목록">
+  <section>
     <h2>해야 할 일</h2>
-    <p class="empty">아직 적은 일이 없어요.</p>
-
-    <ol class="todo">
-      <!-- 모양을 보여 주기 위한 예시 한 줄 (다음 단계에서 지웁니다) -->
+    <ul class="list">
+      <!-- 화면 모양을 보여 주기 위한 예시 1개. 저장 기능을 만들 때 지운다. -->
       <li class="item">
         <div class="item-top">
           <button type="button" class="circle" aria-label="끝냄 표시"></button>
-          <div class="item-text">
-            <span class="num">1번</span>분리수거 내놓기
-            <div class="due">마감: 12월 18일 오후 6:00</div>
+          <div class="item-body">
+            <span class="item-no">1번</span> <span class="sample-tag">(보기용 예시)</span>
+            <p class="item-text">저녁에 분리수거 내놓기</p>
+            <p class="item-due">마감: 12월 18일 오후 8:00</p>
           </div>
         </div>
-        <div class="item-buttons">
+        <div class="item-btns">
           <button type="button">캘린더 알람</button>
           <button type="button">하던 중</button>
           <button type="button">지우기</button>
-        </div>
-        <div class="move">
-          <button type="button" aria-label="위로 올리기">▲ 위로</button>
-          <button type="button" aria-label="아래로 내리기">▼ 아래로</button>
+          <button type="button" class="move" aria-label="위로" disabled>▲</button>
+          <button type="button" class="move" aria-label="아래로" disabled>▼</button>
         </div>
       </li>
-    </ol>
-    <p class="sample-note">※ 위 한 줄은 모양을 보여 주는 예시예요.</p>
+    </ul>
   </section>
 
-  <!-- 8. 끝낸 일 -->
-  <section aria-label="끝낸 일">
+  <!-- 8. 끝낸 일 (접었다 펴기) -->
+  <section class="card">
     <details>
-      <summary>끝낸 일 (0)</summary>
+      <summary>끝낸 일 (0개) — 눌러서 펼치기</summary>
       <p class="empty">아직 끝낸 일이 없어요.</p>
     </details>
   </section>
 
-  <!-- 화면 아래 안내 -->
   <footer>
-    <p>알람은 구글 캘린더 앱이 울려 줘요.</p>
-    <p>브라우저 기록을 지우면 메모가 사라질 수 있어요.</p>
+    <p>※ 알람은 구글 캘린더 앱이 울려요.</p>
+    <p>※ 브라우저 기록을 지우면 메모가 사라질 수 있어요.</p>
   </footer>
 
 </main>
-
 <script>
-  // 제목 아래에 오늘 날짜를 휴대폰 시간으로 보여 준다 (예: 12월 18일 금요일)
+  // 오늘 날짜를 휴대폰 현지 시간으로 보여 준다. (예: 12월 18일 금요일)
   (function () {
-    var days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
-    var now = new Date();
+    var days = ['일', '월', '화', '수', '목', '금', '토'];
+    var d = new Date();
     document.getElementById('today').textContent =
-      (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + days[now.getDay()];
+      (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + days[d.getDay()] + '요일';
   })();
 </script>
 </body>
