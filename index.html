@@ -163,6 +163,22 @@
     font-weight: 600; cursor: pointer;
   }
   details .empty { margin-top: 8px; }
+  .done-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .done-item {
+    display: flex; gap: 10px; align-items: center;
+    width: 100%; text-align: left;
+    background: #f6f6f3; border-color: #e2ddd3;
+    margin-bottom: 8px; padding: 10px 12px;
+  }
+  .done-check {
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    background: #2e7d32; color: #fff; font-size: 22px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .done-body { flex: 1; min-width: 0; }
+  .done-text { display: block; text-decoration: line-through; color: #666; word-break: break-all; }
+  .done-time { display: block; font-size: 15px; color: #777; }
+  .done-help { font-size: 15px; color: #777; margin: 4px 0 0; }
 
   footer { font-size: 16px; color: #555; }
   footer p { margin: 4px 0; }
@@ -232,8 +248,10 @@
   <!-- 8. 끝낸 일 (접었다 펴기) -->
   <section class="card">
     <details>
-      <summary>끝낸 일 (0개) — 눌러서 펼치기</summary>
-      <p class="empty">아직 끝낸 일이 없어요.</p>
+      <summary id="doneSummary">끝낸 일 (0개) — 눌러서 펼치기</summary>
+      <p class="empty" id="doneEmpty">아직 끝낸 일이 없어요.</p>
+      <p class="done-help" id="doneHelp">잘못 끝냈다면 그 일을 누르세요. 해야 할 일로 돌아가요.</p>
+      <ul class="done-list" id="doneList"></ul>
     </details>
   </section>
 
@@ -276,6 +294,10 @@
   var msgEl = document.getElementById('msg');
   var listEl = document.getElementById('list');
   var emptyEl = document.getElementById('emptyMsg');
+  var doneSummaryEl = document.getElementById('doneSummary');
+  var doneEmptyEl = document.getElementById('doneEmpty');
+  var doneHelpEl = document.getElementById('doneHelp');
+  var doneListEl = document.getElementById('doneList');
 
   function showMsg(text) { msgEl.textContent = text; }
 
@@ -301,6 +323,7 @@
       top.className = 'item-top';
       var circle = makeButton('', 'circle');
       circle.setAttribute('aria-label', '끝냄 표시');
+      circle.addEventListener('click', function () { setDone(t.id, true); });
       var body = document.createElement('div');
       body.className = 'item-body';
       var no = document.createElement('span');
@@ -334,6 +357,67 @@
       li.appendChild(move);
       listEl.appendChild(li);
     });
+
+    renderDone();
+  }
+
+  // 끝낸 시간을 "12월 18일 오후 3:05"처럼 쓴다. (휴대폰 현지 시간)
+  function formatTime(ms) {
+    var d = new Date(ms);
+    var h = d.getHours();
+    var ampm = h < 12 ? '오전' : '오후';
+    var h12 = h % 12 === 0 ? 12 : h % 12;
+    var m = d.getMinutes();
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + ampm + ' ' + h12 + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  // 끝낸 일 목록을 그린다. 최근에 끝낸 일이 위에 온다.
+  function renderDone() {
+    var doneItems = todos.filter(function (t) { return t.done; })
+      .sort(function (a, b) { return (b.doneAt || 0) - (a.doneAt || 0); });
+    doneSummaryEl.textContent = '끝낸 일 (' + doneItems.length + '개) — 눌러서 펼치기';
+    doneEmptyEl.style.display = doneItems.length ? 'none' : '';
+    doneHelpEl.style.display = doneItems.length ? '' : 'none';
+    doneListEl.textContent = '';
+
+    doneItems.forEach(function (t) {
+      var li = document.createElement('li');
+      var btn = makeButton('', 'done-item');
+      btn.setAttribute('aria-label', '다시 해야 할 일로 돌리기');
+      var check = document.createElement('span');
+      check.className = 'done-check';
+      check.textContent = '✓';
+      var body = document.createElement('span');
+      body.className = 'done-body';
+      var text = document.createElement('span');
+      text.className = 'done-text';
+      text.textContent = t.text;
+      var time = document.createElement('span');
+      time.className = 'done-time';
+      time.textContent = t.doneAt ? '끝낸 때: ' + formatTime(t.doneAt) : '';
+      body.appendChild(text);
+      body.appendChild(time);
+      btn.appendChild(check);
+      btn.appendChild(body);
+      btn.addEventListener('click', function () { setDone(t.id, false); });
+      li.appendChild(btn);
+      doneListEl.appendChild(li);
+    });
+  }
+
+  // 끝냄 표시를 켜거나 끈다. 끝내면 끝낸 시간을 남기고 "하던 중"도 끈다.
+  function setDone(id, done) {
+    for (var i = 0; i < todos.length; i++) {
+      if (todos[i].id === id) {
+        todos[i].done = done;
+        todos[i].doneAt = done ? Date.now() : 0;
+        if (done) todos[i].doing = false;
+        break;
+      }
+    }
+    var ok = saveTodos();
+    showMsg(ok ? '' : '휴대폰에 저장하지 못했어요. 화면을 닫으면 사라질 수 있어요.');
+    render();
   }
 
   // 저장 단추: 적은 일을 목록 맨 아래에 넣고 휴대폰 안에 저장한다.
